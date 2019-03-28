@@ -10,6 +10,8 @@ To enable both SharedArrayBuffer and WASM Threading in Firefox, use the `about:c
 
 ![javascript shared memory in firefox](http://hostilefork.com/media/shared/replpad-js/shared-memory-firefox.png)
 
+The bottom _shared buffer provider_ option also needs to be enabled.
+
 ## Chrome
 
 Chrome has two distinct settings for SharedArrayBuffer and WASM Threads which you can access through `chrome://flags`.  By default on desktop installations, SharedArrayBuffer should already be enabled on any recent installation...but on Android, you still have to turn it on.  WASM Threading is a separate option.
