@@ -24,10 +24,16 @@ This places variables and functions in the global JS environment e.g. window.foo
 
 # Sending a JS value back to Rebol
 
-    js-do https://cdn.jsdelivr.net/npm/js-cookie@2/src/js.cookie.min.js // cookie handling code
+    `js-do https://cdn.jsdelivr.net/npm/js-cookie@2/src/js.cookie.min.js // cookie handling code`
 
-   ‌ js-do {reb.Elide("user:", reb.T(Cookies.get('name')))}
+    `‌js-do {reb.Elide("user:", reb.T(Cookies.get('name')))}`
 
 The JS function reb.T or reb.Text evaluates its contents (in this case a function to grab a cookie named 'name' from the environment ), and this value is used by the JS function reb.Elide to create a rebol value named _user_ with the JS value returned by reb.T
 
 So, if the value of the cookie named _name_ is "Graham", then the rebol variable _user_ now has "Graham" as its value.
+
+# Getting a Rebol value into JS
+
+    foo: js-native [t [text!]]{console.log(reb.Spell(reb.ArgR('t')))}
+
+text __t__ is picked up as an argument by _ArgR_, sent to _Spell_ and then printed to the JS console
