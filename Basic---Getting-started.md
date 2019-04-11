@@ -2,6 +2,20 @@
 
     js-do https://cdn.jsdelivr.net/npm/js-cookie@2/src/js.cookie.min.js
 
+Now the cdn is returning the mime type as follows:
+
+    Content-Type: "application/javascript; charset=utf-8"
+
+but places like GitHub are not cdns, so you need to specify that the mime type needs to be detected
+
+    js-do/automime https://raw.githubusercontent.com/oakmac/chessboardjs/master/src/chessboard.js
+
+# Setting CSS from a remote file
+
+    css-do/automime https://raw.githubusercontent.com/oakmac/chessboardjs/master/src/chessboard.css
+
+Like JS, if the remote location is not setting the mime type, you need to specify /automime
+
 # Evaluating JS in the console
 
     js-do {var foo = 'test'}
