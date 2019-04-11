@@ -24,7 +24,8 @@ This places variables and functions in the global JS environment e.g. window.foo
 
 # Sending a JS value back to Rebol
 
-   ‌js-do {reb.Elide("user:", reb.T(Cookies.get('name')))}
+    js-do https://cdn.jsdelivr.net/npm/js-cookie@2/src/js.cookie.min.js // cookie handling code
+   ‌ js-do {reb.Elide("user:", reb.T(Cookies.get('name')))}
 
 The JS function reb.T or reb.Text evaluates its contents (in this case a function to grab a cookie named 'name' from the environment ), and this value is used by the JS function reb.Elide to create a rebol value named _user_ with the JS value returned by reb.T
 
