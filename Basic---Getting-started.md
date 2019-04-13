@@ -22,6 +22,29 @@ Like JS, if the remote location is not setting the mime type, you need to specif
 
 This places variables and functions in the global JS environment e.g. window.foo now has a value of 'test'
 
+# What is reb and short cut functions
+
+reb is a JS collection that holds a number of JS functions that deal with the transfer of JS values to Rebol.  Some of the one letter functions eg. __reb.I__functions deallocate references to the memory for the JS values once it has been sent to Rebol.  You can see the definitions [here](https://github.com/metaeducation/ren-c/blob/master/extensions/javascript/prep-libr3-js.reb#L410) though this line number may vary.
+
+Let's send an integer value to Rebol, and print it off
+
+    let ivalue = reb.Integer(10) // so we need to make sure that the value in an unambiguous integer
+    reb.Elide("print [", ivalue, "]") // we create the rebol expression and evaluate it.  10 gets printed
+
+but ivalue is still allocated on the JS side.  If we don't need it now, we can immediately release it
+
+    reb.Release(ivalue)
+
+but you can also do this in one step with some shortcut functions
+
+    let ivalue = reb.Integer(10)
+    reb.Elide("print [", reb.R(ivalue), "]")
+
+which releases the ivalue as soon as it is used.
+
+There are also reb.T (utf8 string), reb.I (64 bit integer), reb.L (logical value), and reb.V
+
+
 # Sending a JS value back to Rebol
 
     `js-do https://cdn.jsdelivr.net/npm/js-cookie@2/src/js.cookie.min.js // cookie handling code`
