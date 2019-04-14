@@ -61,4 +61,4 @@ So, if the value of the cookie named _name_ is "Graham", then the rebol variable
 
 text __t__ is picked up as an argument by _ArgR_, sent to _Spell_ and then printed to the JS console
 
-You also reb.Spell() where reb.Spell(nnnnn) takes the memory address nnnnn of a Rebol string, and passes that value (currently a string) to JS.
+_reb.Spell()_ , where reb.Spell(nnnnn), takes the memory address nnnnn of a Rebol string, and passes that value (currently a string) to JS.
