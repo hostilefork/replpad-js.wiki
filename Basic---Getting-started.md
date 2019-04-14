@@ -22,7 +22,7 @@ Like JS, if the remote location is not setting the mime type, you need to specif
 
 This places variables and functions in the global JS environment e.g. window.foo now has a value of 'test'
 
-# What is reb and short cut functions
+# What is reb and short cut functions?
 
 reb is a JS collection that holds a number of JS functions that deal with the transfer of JS values to Rebol.  Some of the one letter functions eg. __reb.I__functions deallocate references to the memory for the JS values once it has been sent to Rebol.  You can see the definitions [here](https://github.com/metaeducation/ren-c/blob/master/extensions/javascript/prep-libr3-js.reb#L410) though this line number may vary.
 
@@ -60,3 +60,5 @@ So, if the value of the cookie named _name_ is "Graham", then the rebol variable
     foo: js-native [t [text!]]{console.log(reb.Spell(reb.ArgR('t')))}
 
 text __t__ is picked up as an argument by _ArgR_, sent to _Spell_ and then printed to the JS console
+
+You also reb.Spell() where reb.Spell(nnnnn) takes the memory address nnnnn of a Rebol string, and passes that value (currently a string) to JS.
