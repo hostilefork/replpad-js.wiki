@@ -55,6 +55,14 @@ The JS function reb.T or reb.Text evaluates its contents (in this case a functio
 
 So, if the value of the cookie named _name_ is "Graham", then the rebol variable _user_ now has "Graham" as its value.
 
+# [js-eval](https://github.com/hostilefork/replpad-js/pull/53/files#diff-83f32972933ee5370b18411428cbde2dR1) - alternative for getting JS expression values into Rebol
+
+    result: js-eval {1 + 2}
+    >> 3
+
+    result: js-eval {"abc" + "def"}
+    >> "abcdef"
+
 # Getting a Rebol value into JS
 
     foo: js-native [t [text!]]{console.log(reb.Spell(reb.ArgR('t')))}
