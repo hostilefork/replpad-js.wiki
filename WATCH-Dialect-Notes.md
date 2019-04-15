@@ -1,5 +1,3 @@
-## WATCH Dialect
-
 The WATCH dialect is based on [experiments in "Ren Garden"](https://youtu.be/0exDvv5WEv4?t=474), which was a Qt-based Rebol project circa 2015.  Features are being added to ReplPad-JS as they become technically feasible.
 
 Evaluations of the watchlist happen each time the user is returned to the console prompt.  So the watches are not updated while code is running.  The code must complete, be canceled, or execution must stop at a breakpoint.
