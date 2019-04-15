@@ -25,6 +25,7 @@ Watching a WORD! will watch the value of that word with that specific binding.
 A positive integer asks to fetch the evaluative value in that slot number from the watchlist.  So if from a fresh session you typed:
 
     >> x: "hello"
+    == "hello"
 
     >> watch x  ; X will show as item 1 in the watchlist
 
