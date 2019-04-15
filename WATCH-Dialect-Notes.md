@@ -39,4 +39,4 @@ A negative integer asks to delete that watch number.  This will result in the ex
 
 ### To be continued...
 
-(There's only one of the Ren Garden features implemented right now.  This page is a placeholder, so there's something to put in the link for the HELP on WATCH.)
+(Ren Garden had many more features, including "freezing" values, duplicating watches, giving them short aliases so you could refer to them invariantly as watches were added and deleted, evaluating code, etc.  This page is a placeholder, so there's something to put in the link for the HELP on WATCH.)
