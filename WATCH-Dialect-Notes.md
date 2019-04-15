@@ -20,6 +20,23 @@ The reason that PATH!s are used to signal instructions vs. WORD!s is that `watch
 
 Watching a WORD! will watch the value of that word with that specific binding.
 
+*(Question: How should watching words be done in a way that watches the word but rebinds it each time, to whatever typing in the console would produce at that moment?  And should that be the default--given that it would work better with breakpoints by rebinding to the meaning of a variable in a new invocation of the same function?  Hence watching `foo` would mean "watch whatever as if I'd typed foo in the prompt at each console stop", while watching `@foo` could mean "watch specifically *that* foo, with that binding"?)
+
+### positive INTEGER!
+
+A positive integer asks to fetch the evaluative value in that slot number from the watchlist.  So if from a fresh session you typed:
+
+    >> x: "hello"
+    >> watch x  ; X will show as item 1 in the watchlist
+    >> watch 1
+    == "hello"
+
+The watchlist should not be re-evaluated until after the answer is captured.  So if there is a fluctuation of the result shown, that shouldn't affect what is returned--it should be what you saw at the time the command was issued.
+
+### negative INTEGER!
+
+A negative integer asks to delete that watch number.  This will result in the existing watches being renumbered (For a more persistent way of referring to watches that survives renumbering, use TAG!)
+
 ### To be continued...
 
 (There's only one of the Ren Garden features implemented right now.  This page is a placeholder, so there's something to put in the link for the HELP on WATCH.)
