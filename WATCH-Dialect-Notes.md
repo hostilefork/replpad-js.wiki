@@ -20,7 +20,7 @@ The reason that PATH!s are used to signal instructions vs. WORD!s is that `watch
 
 Watching a WORD! will watch the value of that word with that specific binding.
 
-*(Question: How should watching words be done in a way that watches the word but rebinds it each time, to whatever typing in the console would produce at that moment?  And should that be the default--given that it would work better with breakpoints by rebinding to the meaning of a variable in a new invocation of the same function?  Hence watching `foo` would mean "watch whatever as if I'd typed foo in the prompt at each console stop", while watching `@foo` could mean "watch specifically *that* foo, with that binding"?)
+*(Question: How should watching words be done in a way that watches the word but rebinds it each time, to whatever typing in the console would produce at that moment?  And should that be the default--given that it would work better with breakpoints by rebinding to the meaning of a variable in a new invocation of the same function?  Hence watching `foo` would mean "watch whatever as if I'd typed foo in the prompt at each console stop", while watching `@foo` could mean "watch specifically THAT foo, with that binding"?)*
 
 ### positive INTEGER!
 
