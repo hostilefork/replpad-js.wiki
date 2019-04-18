@@ -70,3 +70,14 @@ So, if the value of the cookie named _name_ is "Graham", then the rebol variable
 text __t__ is picked up as an argument by _ArgR_, sent to _Spell_ and then printed to the JS console
 
 _reb.Spell()_ , where reb.Spell(nnnnn), takes the memory address nnnnn of a Rebol string, and passes that value (currently a string) to JS.
+
+# How to modify the DOM
+
+    replpad-write/html {<div id="test">Hello</div>}
+
+prints _Goodbye_ to the DOM.
+
+    js-do {document.getElementById('test').innerHTML = "Goodbye"}
+
+and then that replaces _Hello_ with _Goodbye_
+‌
