@@ -81,3 +81,6 @@ prints _Goodbye_ to the DOM.
 
 and then that replaces _Hello_ with _Goodbye_
 ‌
+# Find the location of executing script
+
+     first split-path js-eval "window.location.href"
