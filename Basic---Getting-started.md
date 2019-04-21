@@ -47,9 +47,11 @@ There are also reb.T (utf8 string), reb.I (64 bit integer), reb.L (logical value
 
 # Sending a JS value back to Rebol
 
-    `js-do https://cdn.jsdelivr.net/npm/js-cookie@2/src/js.cookie.min.js // cookie handling code`
+    js-do https://cdn.jsdelivr.net/npm/js-cookie@2/src/js.cookie.min.js // cookie handling code
 
-    `‌js-do {reb.Elide("user:", reb.T(Cookies.get('name')))}`
+    js-do {reb.Elide("user:", reb.T(Cookies.get('name')))}
+
+Note that _js-do_ can declare global JS variables.
 
 The JS function reb.T or reb.Text evaluates its contents (in this case a function to grab a cookie named 'name' from the environment ), and this value is used by the JS function reb.Elide to create a rebol value named _user_ with the JS value returned by reb.T
 
