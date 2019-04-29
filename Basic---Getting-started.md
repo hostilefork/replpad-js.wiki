@@ -65,6 +65,10 @@ So, if the value of the cookie named _name_ is "Graham", then the rebol variable
     result: js-eval {"abc" + "def"}
     >> "abcdef"
 
+# Getting a DIV into Rebol
+
+    result: js-eval {document.getElementById("replpad").outerHTML}
+
 # Getting a Rebol value into JS
 
     foo: js-native [t [text!]]{console.log(reb.Spell(reb.ArgR('t')))}
