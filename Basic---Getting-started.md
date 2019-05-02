@@ -81,7 +81,7 @@ _reb.Spell()_ , where reb.Spell(nnnnn), takes the memory address nnnnn of a Rebo
 
     replpad-write/html {<div id="test">Hello</div>}
 
-prints _Goodbye_ to the DOM.
+prints _Hello_ to the DOM.
 
     js-do {document.getElementById('test').innerHTML = "Goodbye"}
 
