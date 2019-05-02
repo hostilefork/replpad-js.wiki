@@ -20,7 +20,7 @@ Like JS, if the remote location is not setting the mime type, you need to specif
 
     js-do {var foo = 'test'}
 
-This places variables and functions in the global JS environment e.g. window.foo now has a value of 'test'
+This places variables and functions in the global JS environment e.g. window.foo now has a value of 'test'.  It is in the global scope because it creates a script tag in the DOM and then uses that to evaluate.  If you want synchronous operation, you can try js-do/local.  I've used that to solve an error that said I can't call an awaiter function from a reb.Promise().
 
 # What is reb and short cut functions?
 
