@@ -65,6 +65,20 @@ So, if the value of the cookie named _name_ is "Graham", then the rebol variable
     result: js-eval {"abc" + "def"}
     >> "abcdef"
 
+# Js-eval* for global evaluation
+
+     >> js-eval* {var x = 1}
+‌     >> js-eval*/value {x}
+     == 1
+
+     Use js-eval*/local for local evaluation
+
+     Use js-eval*/value to return a value
+
+     >> result: js-eval*/value {"abc" + 'cde'}
+     == "abccde"
+
+
 # Getting a DIV into Rebol
 
     result: js-eval {document.getElementById("replpad").outerHTML}
