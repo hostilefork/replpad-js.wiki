@@ -67,8 +67,9 @@ So, if the value of the cookie named _name_ is "Graham", then the rebol variable
 
 # Js-eval* for global evaluation
 
-     >> js-eval* {var x = 1}
-‌     >> js-eval*/value {x}
+     >> js-eval* {var x = 1}`
+
+     >> js-eval*/value {x}
      == 1
 
      Use js-eval*/local for local evaluation
